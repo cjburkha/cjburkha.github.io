@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="RevOps Engineering portfolio — a full go-to-market data stack (CRM integration, funnel analytics, lifecycle ops, deliverability, BI) built solo in ~2 months.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cjburkha.github.io">
+<meta property="og:title" content="RevOps Engineering — Chris Burkhardt">
+<meta property="og:description" content="A full go-to-market data stack built solo in ~2 months: 20,363 leads unified, 40% close rate quantified, deliverability & funnel analytics. The code is public.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RevOps Engineering — Chris Burkhardt">
+<meta name="twitter:description" content="A full go-to-market data stack built solo in ~2 months. The code is public.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+<title>RevOps Engineering — Chris Burkhardt</title>
+<style>
+  :root{
+    --paper:#EEF1F4; --surface:#FFFFFF; --ink:#161A20; --muted:#586070;
+    --line:#DBE0E7; --accent:#A9631A; --accent-soft:#F1E7D8; --data:#33556E; --pos:#2C7A56;
+    --on-accent:#FFFFFF;
+    --maxw:1080px;
+    --f-display:"Helvetica Neue",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+    --f-body:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+    --f-mono:ui-monospace,"SF Mono","JetBrains Mono","Menlo",monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#101217; --surface:#191C23; --ink:#E9ECF0; --muted:#8A92A0;
+      --line:#282D36; --accent:#E29A46; --accent-soft:#33281A; --data:#83A8C6; --pos:#4FB488;
+      --on-accent:#201509;
+    }
+  }
+  :root[data-theme="light"]{
+    --paper:#EEF1F4; --surface:#FFFFFF; --ink:#161A20; --muted:#586070;
+    --line:#DBE0E7; --accent:#A9631A; --accent-soft:#F1E7D8; --data:#33556E; --pos:#2C7A56;
+    --on-accent:#FFFFFF;
+  }
+  :root[data-theme="dark"]{
+    --paper:#101217; --surface:#191C23; --ink:#E9ECF0; --muted:#8A92A0;
+    --line:#282D36; --accent:#E29A46; --accent-soft:#33281A; --data:#83A8C6; --pos:#4FB488;
+    --on-accent:#201509;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--f-body); line-height:1.6;
+    -webkit-font-smoothing:antialiased; font-feature-settings:"kern";
+  }
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+  a{color:inherit; text-decoration:none}
+  .mono{font-family:var(--f-mono)}
+  .eyebrow{
+    font-family:var(--f-mono); font-size:12px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--accent); font-weight:600;
+  }
+  h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0}
+  .tnum{font-variant-numeric:tabular-nums}
+
+  /* ---------- header ---------- */
+  header{
+    border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(120% 100% at 100% 0%, var(--accent-soft) 0%, transparent 55%),
+      var(--surface);
+  }
+  .topbar{
+    display:flex; justify-content:space-between; align-items:center;
+    gap:16px; padding:18px 24px; max-width:var(--maxw); margin:0 auto;
+    font-family:var(--f-mono); font-size:12.5px; color:var(--muted);
+    letter-spacing:.03em;
+  }
+  .topbar .name{color:var(--ink); font-weight:600}
+  .topbar nav{display:flex; gap:18px; flex-wrap:wrap}
+  .topbar nav a{border-bottom:1px solid transparent; padding-bottom:2px; transition:border-color .15s}
+  .topbar nav a:hover{border-color:var(--accent)}
+
+  .hero{padding:72px 24px 60px; max-width:var(--maxw); margin:0 auto}
+  .hero h1{
+    font-size:clamp(34px,6.2vw,62px); font-weight:800; line-height:1.03;
+    letter-spacing:-.02em; margin:14px 0 0; max-width:15ch;
+  }
+  .hero h1 em{font-style:normal; color:var(--accent)}
+  .lede{
+    font-size:clamp(17px,2.3vw,21px); color:var(--muted);
+    max-width:60ch; margin:22px 0 0; line-height:1.55;
+  }
+  .role-row{
+    display:flex; flex-wrap:wrap; gap:10px; margin-top:28px;
+  }
+  .chip{
+    font-family:var(--f-mono); font-size:12px; letter-spacing:.02em;
+    padding:6px 11px; border:1px solid var(--line); border-radius:2px;
+    background:var(--surface); color:var(--muted);
+  }
+  .chip strong{color:var(--ink); font-weight:600}
+
+  /* ---------- metrics band ---------- */
+  .band{background:var(--surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .metrics{
+    display:grid; grid-template-columns:repeat(3,1fr);
+    max-width:var(--maxw); margin:0 auto;
+  }
+  .metric{
+    padding:30px 26px; border-right:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .metric .num{
+    font-family:var(--f-display); font-weight:800; font-size:clamp(30px,4.5vw,42px);
+    letter-spacing:-.02em; line-height:1; color:var(--ink);
+  }
+  .metric .num .u{font-size:.5em; color:var(--accent); font-weight:700; margin-left:2px}
+  .metric .lbl{
+    font-family:var(--f-mono); font-size:12px; color:var(--muted);
+    margin-top:12px; letter-spacing:.02em; line-height:1.45;
+  }
+  .metric .lbl b{color:var(--ink); font-weight:600}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0}
+  .sec-head{max-width:62ch}
+  .sec-head h2{font-size:clamp(24px,3.4vw,32px); font-weight:800; letter-spacing:-.015em; margin-top:10px}
+  .sec-head p{color:var(--muted); margin:14px 0 0; font-size:16.5px}
+
+  /* capability cards */
+  .cards{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:4px;
+    overflow:hidden; margin-top:34px;
+  }
+  .card{background:var(--surface); padding:26px 24px; display:flex; flex-direction:column; gap:10px}
+  .card .k{
+    font-family:var(--f-mono); font-size:11.5px; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--data); font-weight:600;
+  }
+  .card h3{font-size:18.5px; font-weight:700; letter-spacing:-.01em}
+  .card p{margin:0; color:var(--muted); font-size:14.5px; line-height:1.55}
+  .card .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:4px}
+  .card .tags span{
+    font-family:var(--f-mono); font-size:11px; color:var(--ink);
+    background:var(--paper); border:1px solid var(--line); padding:3px 7px; border-radius:2px;
+  }
+
+  /* pipeline diagram */
+  .pipe{
+    margin-top:34px; border:1px solid var(--line); border-radius:4px; background:var(--surface);
+    padding:28px 22px; overflow-x:auto;
+  }
+  .pipe-row{
+    display:flex; align-items:stretch; gap:0; min-width:760px;
+  }
+  .stage{flex:1; display:flex; flex-direction:column; gap:8px; padding:0 14px}
+  .stage:not(:last-child){border-right:1px dashed var(--line)}
+  .stage .st-k{
+    font-family:var(--f-mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--accent); font-weight:600;
+  }
+  .node{
+    background:var(--paper); border:1px solid var(--line); border-radius:3px;
+    padding:9px 11px; font-size:13px; font-weight:600; color:var(--ink);
+  }
+  .node small{display:block; font-family:var(--f-mono); font-size:10.5px; font-weight:400; color:var(--muted); margin-top:2px; letter-spacing:.01em}
+  .flow-note{font-family:var(--f-mono); font-size:11.5px; color:var(--muted); margin-top:18px; text-align:center}
+  .flow-note b{color:var(--data)}
+
+  /* war story */
+  .story{
+    margin-top:12px; border:1px solid var(--line); border-left:3px solid var(--accent);
+    border-radius:4px; background:var(--surface); padding:28px 26px;
+  }
+  .story .k{font-family:var(--f-mono); font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:600}
+  .story h3{font-size:19px; font-weight:700; margin-top:8px; letter-spacing:-.01em}
+  .story p{color:var(--muted); font-size:15px; margin:12px 0 0}
+  .story code{font-family:var(--f-mono); font-size:.92em; background:var(--paper); border:1px solid var(--line); padding:1px 5px; border-radius:3px; color:var(--ink)}
+
+  /* competency table */
+  .tbl-wrap{overflow-x:auto; margin-top:34px; border:1px solid var(--line); border-radius:4px}
+  table{border-collapse:collapse; width:100%; min-width:640px; background:var(--surface)}
+  th,td{text-align:left; padding:14px 18px; border-bottom:1px solid var(--line); font-size:14px; vertical-align:top}
+  thead th{
+    font-family:var(--f-mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--muted); font-weight:600; background:var(--paper);
+  }
+  tbody tr:last-child td{border-bottom:none}
+  td.comp{font-weight:600; color:var(--ink); white-space:nowrap}
+  td .ev{color:var(--muted)}
+  td .repo{font-family:var(--f-mono); font-size:12px; color:var(--data)}
+
+  /* cta */
+  .cta{background:var(--surface); border-top:1px solid var(--line)}
+  .cta-inner{max-width:var(--maxw); margin:0 auto; padding:56px 24px; display:flex; flex-wrap:wrap; gap:26px; justify-content:space-between; align-items:center}
+  .cta h2{font-size:clamp(22px,3vw,30px); font-weight:800; letter-spacing:-.015em; max-width:20ch}
+  .cta .links{display:flex; flex-wrap:wrap; gap:12px}
+  .btn{
+    font-family:var(--f-mono); font-size:13px; letter-spacing:.02em;
+    padding:11px 18px; border-radius:3px; border:1px solid var(--line);
+    background:var(--paper); color:var(--ink); transition:border-color .15s, color .15s;
+  }
+  .btn:hover{border-color:var(--accent); color:var(--accent)}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:var(--on-accent)}
+  .btn.primary:hover{color:var(--on-accent); filter:brightness(1.05)}
+
+  footer{max-width:var(--maxw); margin:0 auto; padding:26px 24px 60px; color:var(--muted); font-family:var(--f-mono); font-size:12px; letter-spacing:.02em; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px}
+
+  .fade{opacity:0; transform:translateY(10px); animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+  .fade.d1{animation-delay:.06s}.fade.d2{animation-delay:.12s}.fade.d3{animation-delay:.18s}
+  @keyframes rise{to{opacity:1; transform:none}}
+  @media (prefers-reduced-motion: reduce){.fade{animation:none; opacity:1; transform:none}}
+
+  @media (max-width:720px){
+    .metrics{grid-template-columns:repeat(2,1fr)}
+    .cards{grid-template-columns:1fr}
+    .metric:nth-child(2n){border-right:none}
+    .hero{padding:52px 24px 44px}
+  }
+  @media (max-width:440px){
+    .metrics{grid-template-columns:1fr}
+    .metric{border-right:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <span class="name">Chris Burkhardt</span>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#pipeline">Architecture</a>
+      <a href="#competencies">Competencies</a>
+      <a href="https://github.com/cjburkha" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+  <div class="hero">
+    <div class="eyebrow fade">Revenue Operations · Engineering Portfolio</div>
+    <h1 class="fade d1">I make CRM data <em>trustworthy</em> and turn it into revenue that leadership can see.</h1>
+    <p class="lede fade d2">In about <strong style="color:var(--ink);font-weight:600">two months</strong> I built the full go-to-market data stack for a regional window &amp; home-improvement company — solo, engineering-first, driving <strong style="color:var(--ink);font-weight:600">Claude Opus agentically</strong> to ship at a pace a one-person team normally can't. Two systems of record unified into one warehouse, a multi-channel lifecycle engine on top of it, and a reporting layer that answers questions the sales team actually asks. This page is the evidence.</p>
+    <div class="role-row fade d2">
+      <span class="chip">Targeting <strong>RevOps Engineer</strong></span>
+      <span class="chip">Shipped in <strong>~2 months</strong></span>
+      <span class="chip"><strong>Python</strong> · Postgres · SQL</span>
+      <span class="chip"><strong>AWS</strong> SES · SQS · App Runner · CloudFront</span>
+      <span class="chip">Built with <strong>Claude Opus</strong>, driven agentically</span>
+    </div>
+  </div>
+</header>
+
+<div class="band">
+  <div class="metrics">
+    <div class="metric"><div class="num tnum">20,363</div><div class="lbl"><b>leads</b> unified &amp; managed (19,850 emailable), deduped from two CRM systems of record</div></div>
+    <div class="metric"><div class="num tnum">6,086</div><div class="lbl"><b>homes</b> in the sold-jobs dataset — deduped union of LeadPerfection + Loupe</div></div>
+    <div class="metric"><div class="num tnum">40<span class="u">%</span></div><div class="lbl"><b>close rate</b> quantified from funnel data — sold ÷ (sold + no-sale + follow-up + pending)</div></div>
+    <div class="metric"><div class="num tnum">82.9<span class="u">%</span></div><div class="lbl"><b>SMS delivery rate</b> on a 2,152-recipient $500 referral campaign (measured, carrier-level)</div></div>
+    <div class="metric"><div class="num tnum">1,258</div><div class="lbl"><b>bounced addresses</b> auto-detected &amp; suppressed from an SQS event stream — kept the list clean</div></div>
+    <div class="metric"><div class="num tnum">3.7<span class="u">%</span></div><div class="lbl">of <b>home value</b> spent on windows (WI) — benchmark from regressing contract $ against AVM values</div></div>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">What I built</div>
+      <h2>Six systems that make up a working RevOps stack</h2>
+      <p>Each one solves a problem a RevOps team owns: clean pipeline data, reporting leadership trusts, lifecycle programs that generate demand, and the infrastructure to run them.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="k">Data integration</div>
+        <h3>Two systems of record → one warehouse</h3>
+        <p>Pulled national job data out of LeadPerfection (SELECT SQL through its export UI) and WI canvassing tickets from the Loupe API, landing both in Postgres and deduping by address into a single <span class="mono">sold_jobs</span> table — the trustworthy base every report sits on.</p>
+        <div class="tags"><span>LeadPerfection</span><span>Loupe API</span><span>Postgres</span><span>dedup</span></div>
+      </div>
+      <div class="card">
+        <div class="k">Revenue analytics</div>
+        <h3>Close rate &amp; deal-size benchmarks</h3>
+        <p>Modeled a real close-rate definition off the lead funnel and regressed contract dollars against home-value estimates to answer "what % of a home's value do owners spend on windows?" — nationally, per state.</p>
+        <div class="tags"><span>funnel model</span><span>AVM regression</span><span>SQL</span></div>
+      </div>
+      <div class="card">
+        <div class="k">Lifecycle ops</div>
+        <h3>Multi-channel drip engine</h3>
+        <p>A cohort-based campaign system: four-week email + SMS sequences on AWS SES and Pinpoint, enrolled straight from a SQL query against the pipeline, with weekly stepped sends and channel fallback when only one contact method exists.</p>
+        <div class="tags"><span>SES</span><span>Pinpoint SMS</span><span>cohorts</span></div>
+      </div>
+      <div class="card">
+        <div class="k">Deliverability &amp; compliance</div>
+        <h3>Suppression &amp; opt-out hygiene</h3>
+        <p>Bounces and complaints drain from an SQS queue back into the lead record; one-click unsubscribe, <span class="mono">List-Unsubscribe</span> headers, and SMS STOP all write to a single opt-out ledger that every send filters against. Clean lists, no re-contacting the wrong people.</p>
+        <div class="tags"><span>SQS events</span><span>unsubscribe</span><span>CAN-SPAM</span></div>
+      </div>
+      <div class="card">
+        <div class="k">Attribution</div>
+        <h3>Per-lead engagement tracking</h3>
+        <p>Open-pixel and click-tracking routes write to dedicated event tables, and branded shortlinks tie referral and campaign clicks back to the individual lead — so engagement is measurable, not guessed.</p>
+        <div class="tags"><span>open pixel</span><span>click events</span><span>shortlinks</span></div>
+      </div>
+      <div class="card">
+        <div class="k">Reporting delivery</div>
+        <h3>Self-serve BI dashboard</h3>
+        <p>Analysis scripts render to a static dashboard deployed behind auth on S3 + CloudFront, rebuildable from one command — so sales leadership reads the numbers themselves instead of asking for a pull.</p>
+        <div class="tags"><span>CloudFront</span><span>reproducible</span><span>dashboard</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pipeline" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">How it fits together</div>
+      <h2>The data pipeline, end to end</h2>
+      <p>Raw records from four sources become clean pipeline data, then activation and analytics, then reporting — the same shape as a RevOps stack at a company ten times the size.</p>
+    </div>
+    <div class="pipe">
+      <div class="pipe-row">
+        <div class="stage">
+          <div class="st-k">Sources</div>
+          <div class="node">LeadPerfection<small>national jobs</small></div>
+          <div class="node">Loupe<small>WI tickets</small></div>
+          <div class="node">Web forms<small>site leads</small></div>
+          <div class="node">Mailchimp<small>referral SMS</small></div>
+        </div>
+        <div class="stage">
+          <div class="st-k">Ingest / ETL</div>
+          <div class="node">Python pulls<small>pull_lp · load_loupe</small></div>
+          <div class="node">Import &amp; parse<small>import_leads</small></div>
+          <div class="node">Dedup union<small>build_sold_jobs</small></div>
+        </div>
+        <div class="stage">
+          <div class="st-k">Warehouse</div>
+          <div class="node">Postgres<small>leads · sold_jobs</small></div>
+          <div class="node">Sidecar tables<small>lead_external_status</small></div>
+          <div class="node">Event tables<small>opens · clicks</small></div>
+        </div>
+        <div class="stage">
+          <div class="st-k">Activate &amp; analyze</div>
+          <div class="node">Drip engine<small>SES · Pinpoint</small></div>
+          <div class="node">Close-rate &amp; $ analysis<small>analyze_wi · national</small></div>
+        </div>
+        <div class="stage">
+          <div class="st-k">Deliver</div>
+          <div class="node">BI dashboard<small>S3 · CloudFront</small></div>
+          <div class="node">Event sync<small>SQS drain</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="flow-note">Feedback loop: bounces, complaints &amp; opt-outs flow from <b>Deliver</b> back to the <b>Warehouse</b>, keeping the pipeline clean on every run.</div>
+  </div>
+</section>
+
+<section id="story" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Evidence of depth</div>
+      <h2>A production bug that only data-integrity discipline catches</h2>
+    </div>
+    <div class="story">
+      <div class="k">Debugging · data integrity</div>
+      <h3>An escaped character in one env var silently broke attribution for months</h3>
+      <p>Open-pixel opens and shortlink clicks had quietly stopped recording. Nothing errored — sends still went out, pages still loaded. The cause was a single escaped <code>\!</code> in the database password stored as a plaintext AWS App Runner environment variable: it broke the DB connection for the tracking service specifically, so writes to the event tables failed silently while everything user-facing looked fine. I traced it from "the numbers look too low" back through the service to the malformed connection string, fixed it, and hardened how those secrets are set in deploys. RevOps lives and dies on numbers being right — this is the kind of silent-failure hunt that keeps them right.</p>
+    </div>
+  </div>
+</section>
+
+<section id="competencies" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Mapped to the job</div>
+      <h2>RevOps competency → what I actually shipped</h2>
+      <p>Every row points to running code you can read on GitHub.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>RevOps competency</th><th>Evidence in this work</th><th>Repo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="comp">CRM / data integration</td><td class="ev">Unified two systems of record into one deduped warehouse table via Python ETL against LeadPerfection + Loupe.</td><td class="repo">apex-sales-intel</td></tr>
+          <tr><td class="comp">Data modeling &amp; hygiene</td><td class="ev">Normalized enrichment into a 1:1 sidecar table; suppression ledger for bounces, complaints &amp; opt-outs.</td><td class="repo">apex-email-campaigns</td></tr>
+          <tr><td class="comp">Funnel &amp; pipeline analytics</td><td class="ev">Defined and computed a real close-rate metric off funnel stages; per-market deal-size benchmarks.</td><td class="repo">apex-sales-intel</td></tr>
+          <tr><td class="comp">Attribution &amp; tracking</td><td class="ev">Open-pixel + click-event tables and per-lead shortlinks tying engagement to individual records.</td><td class="repo">apex-email-campaigns</td></tr>
+          <tr><td class="comp">Lifecycle / campaign ops</td><td class="ev">Cohort drip engine (email + SMS) enrolled from SQL; a 2,152-recipient $500 referral SMS program (82.9% delivered) end to end.</td><td class="repo">apex-email-campaigns</td></tr>
+          <tr><td class="comp">Reporting &amp; enablement</td><td class="ev">One-command reproducible BI dashboard behind auth so sales leadership self-serves the numbers.</td><td class="repo">apex-sales-intel</td></tr>
+          <tr><td class="comp">Systems &amp; infrastructure</td><td class="ev">Owned the AWS stack (SES, SQS, App Runner, CloudFront); audited and cut recurring spend.</td><td class="repo">both</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="cta-inner">
+    <h2>The code is public. Read it, then let's talk.</h2>
+    <div class="links">
+      <a class="btn primary" href="https://github.com/cjburkha/apex-email-campaigns" target="_blank" rel="noopener">apex-email-campaigns ↗</a>
+      <a class="btn" href="https://github.com/cjburkha" target="_blank" rel="noopener">GitHub profile ↗</a>
+      <a class="btn" href="mailto:chris.burkhardt@live.com">Email me</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>Chris Burkhardt · RevOps Engineering</span>
+  <span>Built solo in ~2 months · engineering-first · Claude Opus, driven agentically</span>
+</footer>
+</body>
+</html>

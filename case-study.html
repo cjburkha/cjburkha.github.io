@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A home-improvement company had 20,000 leads, 6,000 jobs, and no way to tell which marketing produced revenue. Two months later it had a defensible sat-to-sold close rate.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cjburkha.github.io/case-study.html">
+<meta property="og:title" content="Finding the 40% — RevOps Case Study">
+<meta property="og:description" content="Two CRMs unified, ad spend tied to closed-won, and the first defensible close rate the business ever had. Built solo in ~2 months.">
+<meta property="og:image" content="https://cjburkha.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Finding the 40% — RevOps Case Study">
+<meta name="twitter:image" content="https://cjburkha.github.io/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+<title>Finding the 40% — Chris Burkhardt</title>
+<style>
+  :root{
+    --paper:#EEF1F4; --surface:#FFFFFF; --ink:#161A20; --muted:#586070;
+    --line:#DBE0E7; --accent:#A9631A; --accent-soft:#F1E7D8; --data:#33556E; --pos:#2C7A56;
+    --on-accent:#FFFFFF;
+    --maxw:1080px;
+    --f-display:"Helvetica Neue",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+    --f-body:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+    --f-mono:ui-monospace,"SF Mono","JetBrains Mono","Menlo",monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#101217; --surface:#191C23; --ink:#E9ECF0; --muted:#8A92A0;
+      --line:#282D36; --accent:#E29A46; --accent-soft:#33281A; --data:#83A8C6; --pos:#4FB488;
+      --on-accent:#201509;
+    }
+  }
+  :root[data-theme="light"]{
+    --paper:#EEF1F4; --surface:#FFFFFF; --ink:#161A20; --muted:#586070;
+    --line:#DBE0E7; --accent:#A9631A; --accent-soft:#F1E7D8; --data:#33556E; --pos:#2C7A56;
+    --on-accent:#FFFFFF;
+  }
+  :root[data-theme="dark"]{
+    --paper:#101217; --surface:#191C23; --ink:#E9ECF0; --muted:#8A92A0;
+    --line:#282D36; --accent:#E29A46; --accent-soft:#33281A; --data:#83A8C6; --pos:#4FB488;
+    --on-accent:#201509;
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);
+    line-height:1.6;-webkit-font-smoothing:antialiased;font-feature-settings:"kern"}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .mono{font-family:var(--f-mono)}
+  .tnum{font-variant-numeric:tabular-nums}
+  .eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--accent);font-weight:600}
+  h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+
+  header{border-bottom:1px solid var(--line);
+    background:radial-gradient(120% 100% at 100% 0%, var(--accent-soft) 0%, transparent 55%),var(--surface)}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;
+    padding:18px 24px;max-width:var(--maxw);margin:0 auto;
+    font-family:var(--f-mono);font-size:12.5px;color:var(--muted);letter-spacing:.03em}
+  .topbar .name{color:var(--ink);font-weight:600}
+  .topbar nav{display:flex;gap:18px;flex-wrap:wrap}
+  .topbar nav a{border-bottom:1px solid transparent;padding-bottom:2px;transition:border-color .15s}
+  .topbar nav a:hover{border-color:var(--accent)}
+
+  .hero{padding:64px 24px 52px;max-width:var(--maxw);margin:0 auto}
+  .hero h1{font-size:clamp(32px,5.8vw,58px);font-weight:800;line-height:1.04;
+    letter-spacing:-.02em;margin:14px 0 0;max-width:16ch}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .lede{font-size:clamp(17px,2.3vw,21px);color:var(--muted);max-width:62ch;
+    margin:22px 0 0;line-height:1.55}
+  .role-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .chip{font-family:var(--f-mono);font-size:12px;padding:6px 11px;border:1px solid var(--line);
+    border-radius:2px;background:var(--surface);color:var(--muted)}
+  .chip strong{color:var(--ink);font-weight:600}
+
+  .band{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);max-width:var(--maxw);margin:0 auto}
+  .metric{padding:28px 26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .metric .num{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,4.2vw,40px);
+    letter-spacing:-.02em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+  .metric .num .u{font-size:.5em;color:var(--accent);font-weight:700;margin-left:2px}
+  .metric.key .num{color:var(--accent)}
+  .metric .lbl{font-family:var(--f-mono);font-size:12px;color:var(--muted);
+    margin-top:12px;letter-spacing:.02em;line-height:1.45}
+  .metric .lbl b{color:var(--ink);font-weight:600}
+
+  section{padding:60px 0}
+  .sec-head{max-width:62ch}
+  .sec-head h2{font-size:clamp(24px,3.4vw,32px);font-weight:800;letter-spacing:-.015em;margin-top:10px}
+  .sec-head p{color:var(--muted);margin:14px 0 0;font-size:16.5px}
+  .body-copy{max-width:62ch;color:var(--muted);font-size:16.5px;margin:18px 0 0}
+  .body-copy b{color:var(--ink)}
+  .pull{font-size:clamp(19px,2.6vw,24px);color:var(--ink);max-width:60ch;
+    margin:0;font-family:var(--f-display);font-weight:600;letter-spacing:-.01em;line-height:1.4}
+  .pull em{font-style:normal;color:var(--accent)}
+
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-top:32px}
+  .card{background:var(--surface);padding:26px 24px;display:flex;flex-direction:column;gap:10px}
+  .card .k{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--data);font-weight:600}
+  .card h3{font-size:18.5px;font-weight:700;letter-spacing:-.01em}
+  .card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55}
+
+  .callout{margin-top:30px;border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:4px;background:var(--surface);padding:22px 24px;max-width:70ch}
+  .callout p{margin:0;color:var(--muted);font-size:15.5px}
+  .callout p+p{margin-top:12px}
+  .callout b{color:var(--ink)}
+
+  .ledger{margin-top:30px;border:1px solid var(--line);border-radius:4px;
+    background:var(--surface);overflow:hidden}
+  .ledger div{display:flex;gap:16px;padding:14px 20px;border-bottom:1px solid var(--line);
+    font-size:15.5px;color:var(--muted);align-items:baseline}
+  .ledger div:last-child{border-bottom:none}
+  .ledger .t{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;min-width:96px;flex-shrink:0}
+  .ledger b{color:var(--ink)}
+
+  footer{border-top:1px solid var(--line);background:var(--surface);
+    padding:34px 0 46px;font-family:var(--f-mono);font-size:12px;color:var(--muted);line-height:1.7}
+  footer a{border-bottom:1px solid var(--line)}
+  footer a:hover{border-color:var(--accent)}
+
+  @media (max-width:780px){
+    .metrics{grid-template-columns:1fr 1fr}
+    .cards{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <span class="name">Chris Burkhardt</span>
+    <nav>
+      <a href="./">Portfolio</a>
+      <a href="#situation">Situation</a>
+      <a href="#build">What got built</a>
+      <a href="#fit">Fit</a>
+    </nav>
+  </div>
+  <div class="hero">
+    <div class="eyebrow">Case study · Home improvement · ~2 months</div>
+    <h1>Finding the <em>40%</em></h1>
+    <p class="lede">A home-improvement company had twenty thousand leads, six thousand completed
+      jobs, and no way to tell which of its marketing actually produced revenue. Two months later
+      it had a number it could defend.</p>
+    <div class="role-row">
+      <span class="chip">Duration <strong>~2 months</strong></span>
+      <span class="chip">Team <strong>One engineer</strong></span>
+      <span class="chip">Stack <strong>PostgreSQL · AWS · Python</strong></span>
+    </div>
+  </div>
+</header>
+
+<div class="band">
+  <div class="metrics">
+    <div class="metric key">
+      <div class="num tnum">40<span class="u">%</span></div>
+      <div class="lbl"><b>Sat-to-sold close rate.</b> Previously unknown — the business had never measured it</div>
+    </div>
+    <div class="metric">
+      <div class="num tnum">20,000<span class="u">+</span></div>
+      <div class="lbl"><b>Leads reconciled</b> across two systems of record, deduplicated and matched</div>
+    </div>
+    <div class="metric">
+      <div class="num tnum">6,000<span class="u">+</span></div>
+      <div class="lbl"><b>Completed jobs</b> tied back to the source that produced them</div>
+    </div>
+    <div class="metric">
+      <div class="num tnum">1,258</div>
+      <div class="lbl"><b>Dead addresses</b> suppressed automatically, protecting sending reputation</div>
+    </div>
+    <div class="metric">
+      <div class="num tnum">82.9<span class="u">%</span></div>
+      <div class="lbl"><b>Campaign delivery</b> across a 2,152-recipient referral send</div>
+    </div>
+    <div class="metric">
+      <div class="num tnum">1</div>
+      <div class="lbl"><b>Source of truth</b>, replacing two systems that disagreed with each other</div>
+    </div>
+  </div>
+</div>
+
+<section id="situation">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">The situation</div>
+      <h2>Knowing what you spent is not the same as knowing what it bought</h2>
+    </div>
+    <p class="body-copy" style="margin-top:26px">
+      <span class="pull">Most owners can tell you what they spent on marketing last month.
+      Very few can tell you <em>what it bought</em>.</span>
+    </p>
+    <p class="body-copy">This company was in the ordinary situation: leads lived in one system,
+      completed jobs lived in another, and the two had never been introduced. Every report was
+      somebody's best guess assembled by hand. Nobody could answer the question the whole business
+      turns on — of the people we sit down with, what share actually buy?</p>
+    <p class="body-copy">Not because anyone was careless. Because the data required to answer it had
+      never been put in one place, and doing that by hand every month is nobody's job.</p>
+  </div>
+</section>
+
+<section id="build" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">What got built</div>
+      <h2>Four steps, in order, each one unblocking the next</h2>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="k">01 · Consolidate</div>
+        <h3>One set of books</h3>
+        <p>Merged both customer systems into a single deduplicated PostgreSQL warehouse — 20,000+
+          leads and 6,000+ jobs reconciled against each other, so every report afterward draws from
+          one place instead of three spreadsheets and an export.</p>
+      </div>
+      <div class="card">
+        <div class="k">02 · Instrument</div>
+        <h3>Tag the front door</h3>
+        <p>Instrumented the website and paid advertising so every incoming lead carries its origin.
+          Google Ads clicks are captured individually via gclid, with organic and referral sources
+          tracked alongside — which is what makes it possible to follow a dollar of ad spend all the
+          way to a signed job.</p>
+      </div>
+      <div class="card">
+        <div class="k">03 · Automate</div>
+        <h3>Follow up without remembering to</h3>
+        <p>A cohort-based lifecycle engine enrolls people from the database itself and runs
+          multi-week email and SMS sequences on AWS SES and Pinpoint — no one maintaining a list by
+          hand. Every open and click is attributed back to the individual lead.</p>
+      </div>
+      <div class="card">
+        <div class="k">04 · Measure</div>
+        <h3>Put the numbers where people can see them</h3>
+        <p>A BI dashboard that rebuilds itself from the warehouse: close rate, deal-size benchmarks,
+          and which sources produce revenue rather than volume. The 40% came out of this step — the
+          first defensible number the business had ever had.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><b>How the 40% is actually calculated.</b> It is measured sat-to-sold: of completed in-home
+        appointments, the share that ended in a signed contract. Appointments that were scheduled but
+        never ran are excluded from both sides of the ratio, as are cancelled contracts.</p>
+      <p>The denominator deliberately includes deals still in follow-up and pending states — counting
+        unresolved outcomes as losses. That makes 40% the conservative reading rather than the
+        flattering one.</p>
+    </div>
+
+    <div class="callout">
+      <p><b>The unglamorous half.</b> Bounces and complaints feed back through SQS and suppress
+        themselves — 1,258 dead addresses removed without anyone reviewing a list. One-click
+        unsubscribe and a single opt-out ledger span both email and SMS.</p>
+      <p>This is what keeps a sending reputation intact, and it is almost always the part that gets
+        skipped.</p>
+    </div>
+  </div>
+</section>
+
+<section id="fit" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Why it matters at this size</div>
+      <h2>Built for a company this size, not scaled down from something enterprise</h2>
+    </div>
+    <div class="ledger">
+      <div><span class="t">Answers</span><span>The question you actually argue about — <b>which marketing works</b>, settled with the company's own numbers instead of opinion.</span></div>
+      <div><span class="t">Costs</span><span>The whole stack runs on <b>well under $100 a month</b> of cloud infrastructure.</span></div>
+      <div><span class="t">Staffing</span><span>One engineer built and deployed it in about two months. It <b>runs without daily attention</b>.</span></div>
+      <div><span class="t">Durability</span><span>Reporting <b>regenerates from source</b> rather than being rebuilt by hand, so the numbers stay true after the person who made them moves on.</span></div>
+    </div>
+
+    <p class="body-copy" style="margin-top:32px">The pattern repeats almost everywhere in the
+      20&ndash;300 employee range: real revenue, real marketing spend, and no reliable line
+      connecting the two. It usually isn't a software problem so much as a plumbing problem, and it
+      is fixable in weeks rather than quarters.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Figures are actuals from the delivered system, 2026. Close rate is measured sat-to-sold —
+    completed in-home appointments resulting in a signed contract; scheduled-but-not-run appointments
+    and cancelled contracts are excluded from both sides of the ratio.<br>
+    <a href="./">← Back to portfolio</a>
+  </div>
+</footer>
+
+</body>
+</html>

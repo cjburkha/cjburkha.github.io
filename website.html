@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The Windows by Burkhardt consultation website: Node/Express on AWS App Runner, S3 static assets, Prisma, referrals, SMS opt-in, campaign shortlinks, and Meta conversions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cjburkha.github.io/website.html">
+<meta property="og:title" content="Company website — Apex RevOps Portfolio">
+<meta property="og:description" content="The Windows by Burkhardt consultation website: Node/Express on AWS App Runner, S3 static assets, Prisma, referrals, SMS opt-in, campaign shortlinks, and Meta conversions.">
+<meta property="og:image" content="https://cjburkha.github.io/og.png">
+<meta property="og:image:secure_url" content="https://cjburkha.github.io/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Company website — Apex RevOps Portfolio">
+<meta name="twitter:description" content="The Windows by Burkhardt consultation website: Node/Express on AWS App Runner, S3 static assets, Prisma, referrals, SMS opt-in, campaign shortlinks, and Meta conversions.">
+<meta name="twitter:image" content="https://cjburkha.github.io/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+<title>Company website — Apex RevOps Portfolio</title>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="topbar">
+    <a class="name" href="index.html">Chris Burkhardt</a>
+    <nav>
+      <a href="index.html">Portfolio</a>
+      <a href="case-study.html">Case study</a>
+      <a href="website.html" aria-current="page">Website</a>
+      <a href="email-campaigns.html">Email &amp; SMS</a>
+      <a href="sales-analytics.html">Analytics</a>
+      <a href="https://github.com/cjburkha" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+
+  <div class="hero" id="main">
+    <div class="eyebrow fade">windows-by-burkhardt</div>
+    <h1 class="fade d1">The company website that <em>captures demand</em> and attributes it.</h1>
+    <p class="lede fade d2">A consultation-scheduling site for <strong>Windows by Burkhardt</strong>, co-branded with Apex Energy Group. It is more than a brochure: it is the public front of the RevOps stack — forms, referrals, SMS consent, campaign shortlinks, and conversion tracking, all running in production on AWS.</p>
+    <div class="role-row fade d2">
+      <span class="chip"><strong>Node.js</strong> · Express</span>
+      <span class="chip"><strong>Postgres</strong> · Prisma</span>
+      <span class="chip"><strong>AWS</strong> App Runner · S3 · CloudFront · SES · RDS</span>
+      <span class="chip">CI/CD · <strong>GitHub Actions</strong></span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">What shipped</div>
+      <h2>A production site, not a static landing page</h2>
+      <p>The public pages cover consultations, a project gallery, reviews, a $500 refer-a-friend flow, SMS signup and legal pages, and a contact form. Behind them is an Express app with a real data model and a split deploy.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="k">Scheduling</div>
+        <h3>In-home consultation form</h3>
+        <p>Customers request a visit with contact details, address, preferred time, and an optional note. Submissions are validated, rate-limited, sanitized, emailed through AWS SES, and stored in Postgres.</p>
+        <div class="tags"><span>POST /api/contact</span><span>SES</span><span>Prisma Submission</span></div>
+      </div>
+      <div class="card">
+        <div class="k">Referrals</div>
+        <h3>$500 refer-a-friend program</h3>
+        <p>A dedicated referral page and thank-you flow. Personal links at <span class="mono">/r/:code</span> identify the referring sold customer. Submissions land in a Referral table so payouts and reporting don’t depend on searching a mailbox.</p>
+        <div class="tags"><span>POST /api/refer</span><span>signed codes</span></div>
+      </div>
+      <div class="card">
+        <div class="k">Compliance</div>
+        <h3>SMS opt-in, terms, and privacy</h3>
+        <p>Public SMS signup, authorization, terms, and privacy pages, plus an inbound-SMS webhook so STOP and similar replies can be recorded. Consent is treated as an explicit, documented action — not a pre-checked bundle.</p>
+        <div class="tags"><span>SMS opt-in</span><span>inbound webhook</span></div>
+      </div>
+      <div class="card">
+        <div class="k">Campaign plumbing</div>
+        <h3>Shortlinks, opens, clicks, unsubscribe</h3>
+        <p>The same host resolves campaign shortlinks (pattern-matched slugs that 302 to a stored UTM URL and increment a click count). HMAC-signed open-pixel and click routes, plus one-click unsubscribe, connect the website to the lifecycle engine.</p>
+        <div class="tags"><span>/t/o · /t/c</span><span>shortlinks</span><span>unsubscribe</span></div>
+      </div>
+      <div class="card">
+        <div class="k">Attribution</div>
+        <h3>UTMs, click IDs, Meta Conversions API</h3>
+        <p>Form submits store first-touch UTM fields plus Facebook and Google click IDs. A server-side Meta Conversions API call fires a schedule event so paid acquisition isn’t limited to a browser pixel.</p>
+        <div class="tags"><span>utm_*</span><span>fbclid / gclid</span><span>CAPI</span></div>
+      </div>
+      <div class="card">
+        <div class="k">Multi-tenant</div>
+        <h3>One codebase, more than one brand</h3>
+        <p>Tenants are loaded from Postgres (with a hardcoded fallback so the site still boots if the database is unreachable). Each tenant has its own domain, headline, favicon, notification inbox, and analytics identifiers. Windows by Burkhardt is the primary brand.</p>
+        <div class="tags"><span>Host-header routing</span><span>Prisma Tenant</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Architecture</div>
+      <h2>Split frontend and API deploys on AWS</h2>
+      <p>Pushing to <span class="mono">main</span> triggers GitHub Actions. Static assets and HTML templates sync to S3 and invalidate the CloudFront cache; backend changes build a Node 20 Docker image to ECR and deploy on AWS App Runner. Prisma migrations run against RDS PostgreSQL. Helmet, CORS, express-rate-limit, validator, and XSS filtering sit in front of the write endpoints. Playwright covers pages, tenant behavior, and the form UI.</p>
+    </div>
+    <div class="pipe">
+      <div class="pipe-row">
+        <div class="stage">
+          <div class="st-k">Browser</div>
+          <div class="node">Vanilla HTML/CSS/JS<small>public pages</small></div>
+          <div class="node">CloudFront CDN<small>static assets</small></div>
+        </div>
+        <div class="stage">
+          <div class="st-k">App</div>
+          <div class="node">Express on App Runner<small>Docker · ECR</small></div>
+          <div class="node">SES notifications<small>consultation &amp; referral mail</small></div>
+        </div>
+        <div class="stage">
+          <div class="st-k">Data</div>
+          <div class="node">RDS Postgres<small>Prisma Tenant, Submission, Referral</small></div>
+          <div class="node">Campaign warehouse<small>shortlinks · events · opt-outs</small></div>
+        </div>
+        <div class="stage">
+          <div class="st-k">Growth</div>
+          <div class="node">Meta CAPI + GA4<small>server-side + page tags</small></div>
+          <div class="node">Referral + SMS<small>$500 program, consent ledger</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="note">
+      <div class="k">Live site</div>
+      <h3>windowsbyburkhardt.com</h3>
+      <p>The production site is public. This portfolio describes the implementation from the <a href="https://github.com/cjburkha/windows-by-burkhardt" target="_blank" rel="noopener">windows-by-burkhardt</a> repo. Infrastructure identifiers (bucket names, distribution domains, tokens, inboxes) are intentionally omitted here.</p>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="cta-inner">
+    <h2>The code is public. Read it, then let’s talk.</h2>
+    <div class="links">
+      <a class="btn primary" href="https://github.com/cjburkha/windows-by-burkhardt" target="_blank" rel="noopener">windows-by-burkhardt ↗</a>
+      <a class="btn" href="https://windowsbyburkhardt.com" target="_blank" rel="noopener">Live site ↗</a>
+      <a class="btn" href="https://github.com/cjburkha" target="_blank" rel="noopener">GitHub profile ↗</a>
+      <a class="btn" href="mailto:chris.burkhardt@live.com">Email me</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>Chris Burkhardt · RevOps Engineering</span>
+  <span>Apex Windows / Windows by Burkhardt · built solo in ~2 months</span>
+</footer>
+</body>
+</html>

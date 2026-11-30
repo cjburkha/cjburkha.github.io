@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lifecycle email and SMS engine for Apex Windows / Windows by Burkhardt: cohort drips, attribution, deliverability, and a $500 referral program.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cjburkha.github.io/email-campaigns.html">
+<meta property="og:title" content="Email & SMS campaigns — Apex RevOps Portfolio">
+<meta property="og:description" content="Lifecycle email and SMS engine for Apex Windows / Windows by Burkhardt: cohort drips, attribution, deliverability, and a $500 referral program.">
+<meta property="og:image" content="https://cjburkha.github.io/og.png">
+<meta property="og:image:secure_url" content="https://cjburkha.github.io/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Email & SMS campaigns — Apex RevOps Portfolio">
+<meta name="twitter:description" content="Lifecycle email and SMS engine for Apex Windows / Windows by Burkhardt: cohort drips, attribution, deliverability, and a $500 referral program.">
+<meta name="twitter:image" content="https://cjburkha.github.io/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+<title>Email & SMS campaigns — Apex RevOps Portfolio</title>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="topbar">
+    <a class="name" href="index.html">Chris Burkhardt</a>
+    <nav>
+      <a href="index.html">Portfolio</a>
+      <a href="case-study.html">Case study</a>
+      <a href="website.html">Website</a>
+      <a href="email-campaigns.html" aria-current="page">Email &amp; SMS</a>
+      <a href="sales-analytics.html">Analytics</a>
+      <a href="https://github.com/cjburkha" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+
+  <div class="hero" id="main">
+    <div class="eyebrow fade">apex-email-campaigns</div>
+    <h1 class="fade d1">A lifecycle engine that <em>stays clean</em> as it sends.</h1>
+    <p class="lede fade d2">This is the activation and data-hygiene half of the stack. Leads come out of the CRM warehouse, enter cohort-based email + SMS programs, and every send is filtered against a suppression ledger that gets stricter over time — bounces, complaints, unsubscribes, and SMS STOP all flow back in.</p>
+    <div class="role-row fade d2">
+      <span class="chip"><strong>Python</strong> · PostgreSQL</span>
+      <span class="chip"><strong>AWS SES</strong> · Pinpoint SMS · SQS</span>
+      <span class="chip">Sunday drip · <strong>GitHub Actions</strong></span>
+    </div>
+  </div>
+</header>
+
+<div class="band">
+  <div class="metrics">
+    <div class="metric"><div class="num tnum">20,363</div><div class="lbl"><b>leads</b> unified &amp; managed (19,850 emailable)</div></div>
+    <div class="metric"><div class="num tnum">2,152</div><div class="lbl">recipients on the <b>$500 referral SMS</b> program</div></div>
+    <div class="metric"><div class="num tnum">82.9<span class="u">%</span></div><div class="lbl"><b>SMS delivery rate</b>, measured at carrier level</div></div>
+    <div class="metric"><div class="num tnum">1,258</div><div class="lbl"><b>bounced addresses</b> auto-detected and suppressed</div></div>
+    <div class="metric"><div class="num tnum">4</div><div class="lbl"><b>campaign tracks</b>, each a four-week sequence</div></div>
+    <div class="metric"><div class="num tnum">Weekly</div><div class="lbl">drip runner on a <b>Sunday cron</b>, idempotent and cooldown-protected</div></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Campaign tracks</div>
+      <h2>Four-week email + SMS sequences, enrolled from SQL</h2>
+      <p>Each campaign is a folder of config, HTML (and plain-text) email, and SMS copy. <span class="mono">drip.py enroll</span> takes a SQL segment; <span class="mono">drip.py run</span> (or <span class="mono">run-all</span>) sends the due step. Channel fallback covers leads who only have email or only have a phone number. A one-shot path exists in <span class="mono">send.py</span> for single-flight campaigns.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Campaign</th><th>Purpose</th><th>Shape</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="comp">Window inspection</td><td class="ev">Spring outreach offering a free window inspection, stepped over four weeks.</td><td class="repo">Email + SMS</td></tr>
+          <tr><td class="comp">Canceled appointment</td><td class="ev">Re-engagement for set or canceled appointments — pick up where the conversation left off.</td><td class="repo">Email + SMS</td></tr>
+          <tr><td class="comp">No sale</td><td class="ev">Follow-up after a sit that didn’t close, including a later pricing and energy-cost angle.</td><td class="repo">Email + SMS</td></tr>
+          <tr><td class="comp">Sold · referral drive</td><td class="ev">Ask sold customers to refer a friend for $500 (and $1,000 for two). Each email carries a personal referral link the website can resolve back to that lead.</td><td class="repo">Email + referral codes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">RevOps capabilities</div>
+      <h2>Attribution, deliverability, and hygiene in the same loop</h2>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="k">Deliverability</div>
+        <h3>SES events drain back to the lead</h3>
+        <p>Bounces and complaints publish through an SES configuration set into SNS and an SQS queue. <span class="mono">sync_events.py</span> writes them onto the lead record. Sends also carry <span class="mono">List-Unsubscribe</span> headers; one-click unsubscribe and SMS STOP share one opt-out ledger that every subsequent send checks.</p>
+        <div class="tags"><span>SQS</span><span>opt-out ledger</span><span>CAN-SPAM</span></div>
+      </div>
+      <div class="card">
+        <div class="k">Attribution</div>
+        <h3>Opens, clicks, and branded shortlinks</h3>
+        <p>Open pixels and click wrappers write to event tables, signed with HMAC tokens. UTMs are applied in code, with a shortlink-slug carve-out so a wrapped link isn’t double-counted. The website host is the public shortlink and tracking front end.</p>
+        <div class="tags"><span>open pixel</span><span>click events</span><span>UTM hygiene</span></div>
+      </div>
+      <div class="card">
+        <div class="k">Data integration</div>
+        <h3>CRM imports into Postgres</h3>
+        <p>Import pipelines land LeadPerfection and Loupe exports in the warehouse and normalize enrichment into a 1:1 sidecar table. No customer lists live in the repo — only code, schema, and templates.</p>
+        <div class="tags"><span>import_leads</span><span>import_loupe</span><span>merge_loupe</span></div>
+      </div>
+      <div class="card">
+        <div class="k">Operations</div>
+        <h3>Sunday runner and tests in CI</h3>
+        <p>A GitHub Actions workflow runs the drip every Sunday (manual <span class="mono">workflow_dispatch</span> supports dry-run). Unit tests cover UTM tagging, HMAC tokens for unsubscribe / pixel / click / referral codes, E.164 phone normalization, SES tag sanitizing, and HTML-to-text fallback — no AWS calls and no database, so they run on every push.</p>
+        <div class="tags"><span>pytest</span><span>cron</span><span>idempotent run-all</span></div>
+      </div>
+    </div>
+    <div class="note">
+      <div class="k">Numbers on this page</div>
+      <h3>Taken from the published case study, not from private sends</h3>
+      <p>20,363 leads (19,850 emailable), 1,258 suppressed bounces, and the 2,152-recipient / 82.9% delivered referral SMS program are stated on <a href="case-study.html">the existing case study</a>. This page does not add send-volume or revenue figures that aren’t in the public repos.</p>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="cta-inner">
+    <h2>The code is public. Read it, then let’s talk.</h2>
+    <div class="links">
+      <a class="btn primary" href="https://github.com/cjburkha/apex-email-campaigns" target="_blank" rel="noopener">apex-email-campaigns ↗</a>
+      <a class="btn" href="https://github.com/cjburkha" target="_blank" rel="noopener">GitHub profile ↗</a>
+      <a class="btn" href="mailto:chris.burkhardt@live.com">Email me</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>Chris Burkhardt · RevOps Engineering</span>
+  <span>Apex Windows / Windows by Burkhardt · built solo in ~2 months</span>
+</footer>
+</body>
+</html>

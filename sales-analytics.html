@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Revenue analytics for Apex Windows: LeadPerfection and Loupe pulled into Postgres, deduped to 6,086 homes, close-rate modeling, sold-dollar benchmarking, and a private dashboard.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cjburkha.github.io/sales-analytics.html">
+<meta property="og:title" content="Sales analytics — Apex RevOps Portfolio">
+<meta property="og:description" content="Revenue analytics for Apex Windows: LeadPerfection and Loupe pulled into Postgres, deduped to 6,086 homes, close-rate modeling, sold-dollar benchmarking, and a private dashboard.">
+<meta property="og:image" content="https://cjburkha.github.io/og.png">
+<meta property="og:image:secure_url" content="https://cjburkha.github.io/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sales analytics — Apex RevOps Portfolio">
+<meta name="twitter:description" content="Revenue analytics for Apex Windows: LeadPerfection and Loupe pulled into Postgres, deduped to 6,086 homes, close-rate modeling, sold-dollar benchmarking, and a private dashboard.">
+<meta name="twitter:image" content="https://cjburkha.github.io/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+<title>Sales analytics — Apex RevOps Portfolio</title>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="topbar">
+    <a class="name" href="index.html">Chris Burkhardt</a>
+    <nav>
+      <a href="index.html">Portfolio</a>
+      <a href="case-study.html">Case study</a>
+      <a href="website.html">Website</a>
+      <a href="email-campaigns.html">Email &amp; SMS</a>
+      <a href="sales-analytics.html" aria-current="page">Analytics</a>
+      <a href="https://github.com/cjburkha" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+
+  <div class="hero" id="main">
+    <div class="eyebrow fade">apex-sales-intel</div>
+    <h1 class="fade d1">Contract data, <em>deduped</em>, so leadership can trust the close rate.</h1>
+    <p class="lede fade d2">The revenue-analytics half of the stack. Real contract and sales records are pulled from two systems of record into a local Postgres database and unified into a <span class="mono">sold_jobs</span> table — the base for questions like “what share of home value do owners spend on windows?” and “what is the real close rate, by market?”</p>
+    <div class="role-row fade d2">
+      <span class="chip"><strong>Python</strong> · Postgres · SQL</span>
+      <span class="chip">LeadPerfection · Loupe</span>
+      <span class="chip">Private dashboard · S3 + CloudFront + basic auth</span>
+    </div>
+  </div>
+</header>
+
+<div class="band">
+  <div class="metrics">
+    <div class="metric"><div class="num tnum">6,922</div><div class="lbl"><b>LeadPerfection jobs</b> loaded (national job book)</div></div>
+    <div class="metric"><div class="num tnum">808</div><div class="lbl"><b>Loupe tickets</b> loaded (Wisconsin canvassing)</div></div>
+    <div class="metric"><div class="num tnum">6,086</div><div class="lbl"><b>distinct homes</b> after street + ZIP dedup into sold_jobs</div></div>
+    <div class="metric"><div class="num tnum">40<span class="u">%</span></div><div class="lbl"><b>close rate</b> — 812 sold / 2,006 completed sits (2016–2026, WI funnel)</div></div>
+    <div class="metric"><div class="num tnum">3.7<span class="u">%</span></div><div class="lbl">median share of <b>home value</b> spent on windows in WI (1,028 valued sold homes; p90 is 6.5%)</div></div>
+    <div class="metric"><div class="num tnum">WI first</div><div class="lbl">National deal-size benchmarks exist; a national close rate does not — the sit funnel is WI</div></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Pipeline</div>
+      <h2>Two systems of record, one analysis table</h2>
+      <p>LeadPerfection holds the national job book (gross contract amount, contract date, address), pulled via read-only SQL through its export UI. Loupe holds Wisconsin canvassing tickets (contract value, signed date), pulled from its ticket API. <span class="mono">build_sold_jobs.py</span> unions them and deduplicates on a normalized street + 5-digit ZIP key. When both sources have a home, LeadPerfection gross is the preferred contract amount.</p>
+    </div>
+    <div class="pipe">
+      <div class="pipe-row">
+        <div class="stage">
+          <div class="st-k">Sources</div>
+          <div class="node">LeadPerfection<small>national jobs → lp_jobs</small></div>
+          <div class="node">Loupe<small>WI tickets → loupe_tickets</small></div>
+        </div>
+        <div class="stage">
+          <div class="st-k">Unify</div>
+          <div class="node">build_sold_jobs<small>dedup street + ZIP</small></div>
+          <div class="node">sold_jobs<small>contract_amount, date, geo</small></div>
+        </div>
+        <div class="stage">
+          <div class="st-k">Enrich</div>
+          <div class="node">Home values<small>WI parcel + HPI back-adjust</small></div>
+          <div class="node">Zillow history<small>Zestimate at contract date</small></div>
+        </div>
+        <div class="stage">
+          <div class="st-k">Analyze</div>
+          <div class="node">analyze_wi<small>charts, map, dashboard</small></div>
+          <div class="node">analyze_national<small>per-state medians</small></div>
+        </div>
+        <div class="stage">
+          <div class="st-k">Deliver</div>
+          <div class="node">Static dashboard<small>one-command deploy</small></div>
+          <div class="node">Basic auth<small>S3 + CloudFront, private</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">What the numbers mean</div>
+      <h2>Close rate and spend-of-value, defined in code</h2>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="k">Close rate</div>
+        <h3>Sold over completed sits</h3>
+        <p>The funnel is pulled from the leads warehouse into a WI analysis table. A completed sit is status in follow-up, no sale, sale pending, or sold. Close rate is sold ÷ those completed sits — the same formula written on the case study as sold ÷ (sold + no-sale + follow-up + pending). The 40% figure is the one published there. The national analysis script does not compute a close rate, because that sit funnel is Wisconsin-only.</p>
+        <div class="tags"><span>pull_close_rate.py</span><span>WI leads funnel</span></div>
+      </div>
+      <div class="card">
+        <div class="k">Spend of value</div>
+        <h3>Contract $ vs. home value at sale</h3>
+        <p>Wisconsin analysis joins <span class="mono">sold_jobs</span> to a Zillow Zestimate taken at the contract date (with a parallel WI parcel / market-value path and HPI back-adjustment in the schema). The case study reports 3.7% of home value spent on windows in Wisconsin. National scripts produce per-state median percent-of-value and median contract dollars; those breakdowns are not published as figures in the repos, so they are not repeated here.</p>
+        <div class="tags"><span>analyze_wi.py</span><span>analyze_national.py</span></div>
+      </div>
+      <div class="card">
+        <div class="k">Reporting delivery</div>
+        <h3>A private, reproducible dashboard</h3>
+        <p><span class="mono">analyze_wi.py</span> writes charts, an interactive map, and an HTML dashboard to a gitignored reports folder. A deploy script publishes that static site to private object storage behind CloudFront basic authentication, so sales leadership can self-serve. A national page can deploy behind the same auth without being linked from the WI dashboard. The live URL and credentials are not part of this portfolio.</p>
+        <div class="tags"><span>S3</span><span>CloudFront</span><span>basic auth</span></div>
+      </div>
+      <div class="card">
+        <div class="k">Data policy</div>
+        <h3>Code lives in GitHub; data does not</h3>
+        <p>The README is explicit: pulled sales data stays in the local database and ignored files. Customer names, addresses, and job-level points are not on this site. An anonymized PDF of the July 2026 reports — aggregates only — is linked below.</p>
+        <a class="btn" href="pdfs/apex-reporting-anonymized.pdf">Download the anonymized reporting PDF</a>
+      </div>
+    </div>
+    <h2 style="margin-top:48px">A few charts from the anonymized report</h2>
+    <p class="src" style="margin-top:8px">These are aggregate views only. The job-level scatter and the ZIP-level map are not published here; they remain in the private report package.</p>
+    <div class="chart-grid">
+      <figure>
+        <img src="img/hist_pct.png" alt="Histogram of Wisconsin window contracts as a percent of home value, with the median at 3.7% and the 90th percentile at 6.5%.">
+        <figcaption>WI: contract $ as a share of home value at sale. Median 3.7%; 90th percentile 6.5%.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/close_by_tier.png" alt="Bar chart of Wisconsin close rate by home-value tier, peaking at 47% in the 250–350K band.">
+        <figcaption>WI close rate by home-value tier (sits that have a Zestimate).</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="img/nat_pct_by_state.png" alt="Bar chart of median window contract as a percent of home value by state, with Wisconsin at 3.7%.">
+        <figcaption>National median contract as a percent of home value, states with at least 30 valued homes. Wisconsin is 3.7%.</figcaption>
+      </figure>
+    </div>
+    <p class="src">Home counts (6,922 + 808 → 6,086) are from the <b>apex-sales-intel</b> README. The overall 40% close rate (812 / 2,006 sits) and 3.7% WI median spend-of-value (1,028 valued sold homes, report generated 10 Jul 2026) are from the sales-intel report extract. Close-rate geography (WI sit funnel; no national close rate) is from <span class="mono">pull_close_rate.py</span> and <span class="mono">analyze_national.py</span>.</p>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="cta-inner">
+    <h2>The code is public. Read it, then let’s talk.</h2>
+    <div class="links">
+      <a class="btn primary" href="https://github.com/cjburkha/apex-sales-intel" target="_blank" rel="noopener">apex-sales-intel ↗</a>
+      <a class="btn" href="pdfs/apex-reporting-anonymized.pdf">Reporting PDF</a>
+      <a class="btn" href="https://github.com/cjburkha" target="_blank" rel="noopener">GitHub profile ↗</a>
+      <a class="btn" href="mailto:chris.burkhardt@live.com">Email me</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>Chris Burkhardt · RevOps Engineering</span>
+  <span>Apex Windows / Windows by Burkhardt · built solo in ~2 months</span>
+</footer>
+</body>
+</html>

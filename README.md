@@ -1,11 +1,11 @@
-# Apex RevOps portfolio
+# GTM Strategy & Operations portfolio
 
-A static, multi-page portfolio of the go-to-market stack Chris Burkhardt built for Apex Windows / Windows by Burkhardt. Intended to be published at [cjburkha.github.io](https://cjburkha.github.io).
+A static, multi-page portfolio of the go-to-market stack Chris Burkhardt built for Wisconsin Window Company / Windows by Burkhardt. Intended to be published at [cjburkha.github.io](https://cjburkha.github.io).
 
 ## Pages
 
 - `index.html` — hub, headline metrics, and links to every workstream
-- `case-study.html` — the published RevOps engineering case study
+- `case-study.html` — the published case study
 - `website.html` — the Windows by Burkhardt consultation site
 - `email-campaigns.html` — the lifecycle email and SMS engine
 - `sales-analytics.html` — funnel and sold-dollar analytics, with a few aggregate charts

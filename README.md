@@ -1,6 +1,6 @@
 # GTM Strategy & Operations portfolio
 
-A static, multi-page portfolio of the go-to-market stack Chris Burkhardt built for Wisconsin Window Company / Windows by Burkhardt. Intended to be published at [cjburkha.github.io](https://cjburkha.github.io).
+A static, multi-page portfolio of the go-to-market stack Chris Burkhardt built for a Wisconsin window company / Windows by Burkhardt. Intended to be published at [cjburkha.github.io](https://cjburkha.github.io).
 
 ## Pages
 

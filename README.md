@@ -10,7 +10,7 @@ A static, multi-page portfolio of the go-to-market stack Chris Burkhardt built f
 - `email-campaigns.html` — the lifecycle email and SMS engine
 - `sales-analytics.html` — funnel and sold-dollar analytics, with a few aggregate charts
 - `pdfs/case-study.pdf` — printable narrative (“Finding the 40%”)
-- `pdfs/apex-reporting-anonymized.pdf` — anonymized extract of the July 2026 sales reports
+- `pdfs/reporting-anonymized.pdf` — anonymized extract of the July 2026 sales reports
 - `css/styles.css` — shared visual system
 - `img/` — aggregate charts used on the analytics page (no row-level data)
 - `og.png` — Open Graph image
